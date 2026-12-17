@@ -1,5 +1,5 @@
 {
-  "name": "docusaurus-init",
+  "name": "physical-ai-humanoid-robotics-textbook",
   "version": "0.0.0",
   "private": true,
   "scripts": {
@@ -51,5 +51,8 @@
   },
   "engines": {
     "node": ">=20.0"
-  }
+  },
+  "description": "Physical AI & Humanoid Robotics textbook — Docusaurus v3 learning platform with ROS 2, Gazebo, NVIDIA Isaac, VLA modules, and an integrated AI chatbot UI.",
+  "license": "MIT",
+  "author": "Sohail Nawaz"
 }

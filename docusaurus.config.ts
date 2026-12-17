@@ -21,7 +21,11 @@ const config: Config = {
   projectName: 'physical-ai-humanoid-robotics-textbook',
 
   onBrokenLinks: 'warn',
-  onBrokenMarkdownLinks: 'warn',
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: 'warn',
+    },
+  },
 
   customFields: {
     apiBaseUrl,
