@@ -14,6 +14,50 @@ const config: Config = {
   tagline: 'From Digital Brain to Embodied Humanoid Intelligence',
   favicon: 'img/favicon.ico',
 
+  // Default SEO / social-card tags. Per-page front matter can override them.
+  headTags: [
+    {
+      tagName: 'meta',
+      attributes: {
+        name: 'description',
+        content:
+          'A university-level textbook for Physical AI and Humanoid Robotics: ROS 2, Gazebo & Unity, NVIDIA Isaac, and Vision-Language-Action models.',
+      },
+    },
+    {
+      tagName: 'meta',
+      attributes: {
+        name: 'keywords',
+        content:
+          'physical ai, humanoid robotics, ROS 2, gazebo, unity, nvidia isaac, vision language action, robotics textbook',
+      },
+    },
+    {
+      tagName: 'meta',
+      attributes: {property: 'og:type', content: 'website'},
+    },
+    {
+      tagName: 'meta',
+      attributes: {property: 'og:image', content: `${siteUrl}${baseUrl}og.png`},
+    },
+    {
+      tagName: 'meta',
+      attributes: {property: 'og:image:width', content: '1200'},
+    },
+    {
+      tagName: 'meta',
+      attributes: {property: 'og:image:height', content: '630'},
+    },
+    {
+      tagName: 'meta',
+      attributes: {name: 'twitter:card', content: 'summary_large_image'},
+    },
+    {
+      tagName: 'meta',
+      attributes: {name: 'twitter:image', content: `${siteUrl}${baseUrl}og.png`},
+    },
+  ],
+
   url: siteUrl,
   baseUrl,
 
@@ -73,11 +117,13 @@ const config: Config = {
   ],
 
   themeConfig: {
-    image: 'img/docusaurus-social-card.jpg',
+    image: 'og.png',
     colorMode: {
+      // Follow the OS preference until the visitor picks a mode; Docusaurus then
+      // persists that choice in localStorage and keeps the toggle in sync.
       defaultMode: 'dark',
       disableSwitch: false,
-      respectPrefersColorScheme: false,
+      respectPrefersColorScheme: true,
     },
     navbar: {
       title: 'Physical AI',

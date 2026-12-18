@@ -1,35 +1,78 @@
 /**
  * Physical AI & Humanoid Robotics — Global Styles
- * Infima CSS framework (bundled with Docusaurus classic).
+ *
+ * Built on Infima (bundled with Docusaurus classic). Everything here is theme
+ * aware: colours come from Infima variables so the light/dark toggle keeps
+ * textbook pages, code blocks, cards and the chatbot legible in both modes.
  */
+
+/* Pasted first: CSS @import rules must come before any other rules. */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
 
 /* ─── Brand colour palette ─────────────────────────────────────── */
 :root {
-  --ifm-color-primary: #2e8555;
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e;
+  --ifm-color-primary: #4f46e5;
+  --ifm-color-primary-dark: #4338ca;
+  --ifm-color-primary-darker: #3f35c0;
+  --ifm-color-primary-darkest: #322b9e;
+  --ifm-color-primary-light: #635bf0;
+  --ifm-color-primary-lighter: #6f68f2;
+  --ifm-color-primary-lightest: #8f89f6;
   --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --docusaurus-highlighted-code-line-bg: rgba(79, 70, 229, 0.1);
+  --ifm-heading-font-weight: 700;
+  --ifm-line-height-base: 1.75;
+  --site-card-radius: 12px;
+  --site-transition: 180ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 [data-theme='dark'] {
-  --ifm-color-primary: #25c2a0;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+  --ifm-color-primary: #818cf8;
+  --ifm-color-primary-dark: #6d78f5;
+  --ifm-color-primary-darker: #636df3;
+  --ifm-color-primary-darkest: #3f47e0;
+  --ifm-color-primary-light: #95a0fb;
+  --ifm-color-primary-lighter: #a1abfc;
+  --ifm-color-primary-lightest: #c3c9fe;
+  --docusaurus-highlighted-code-line-bg: rgba(129, 140, 248, 0.22);
+}
+
+/* ─── Typography ───────────────────────────────────────────────── */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  transition: background-color var(--site-transition), color var(--site-transition);
+}
+
+.markdown h1,
+.markdown h2,
+.markdown h3,
+.markdown h4 {
+  letter-spacing: -0.012em;
+}
+
+.markdown > p,
+.markdown li {
+  line-height: 1.78;
+}
+
+.markdown a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  transition: color var(--site-transition);
+}
+
+/* Keep long code samples from breaking narrow mobile layouts. */
+.markdown pre {
+  border-radius: var(--site-card-radius);
 }
 
 /* ─── Urdu / Nastaleeq font ────────────────────────────────────── */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
-
 .urdu-content {
   direction: rtl;
   text-align: right;
@@ -70,17 +113,104 @@
   width: auto;
 }
 
-/* ─── Callout / Key-Concept card ────────────────────────────────── */
+/* ─── Navigation & sidebar micro-interactions ──────────────────── */
+.navbar__link,
+.menu__link,
+.table-of-contents__link,
+.pagination-nav__link,
+.footer__link-item {
+  transition: color var(--site-transition), background-color var(--site-transition),
+    border-color var(--site-transition), transform var(--site-transition);
+}
+
+.navbar__link:hover,
+.menu__link:hover,
+.table-of-contents__link:hover {
+  color: var(--ifm-color-primary);
+}
+
+.menu__link:hover {
+  background: var(--ifm-hover-overlay);
+  transform: translateX(2px);
+}
+
+.menu__list-item-collapsible:hover {
+  background: var(--ifm-hover-overlay);
+}
+
+.pagination-nav__link {
+  border-radius: var(--site-card-radius);
+}
+
+.pagination-nav__link:hover {
+  border-color: var(--ifm-color-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.35);
+}
+
+/* ─── Buttons & cards ──────────────────────────────────────────── */
+.button {
+  transition: transform var(--site-transition), box-shadow var(--site-transition),
+    background-color var(--site-transition), border-color var(--site-transition);
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
 .callout {
   border-left: 4px solid var(--ifm-color-primary);
   background: var(--ifm-background-surface-color);
-  border-radius: 0 8px 8px 0;
+  border-radius: 0 var(--site-card-radius) var(--site-card-radius) 0;
   padding: 1rem 1.25rem;
   margin: 1.5rem 0;
+  transition: box-shadow var(--site-transition), transform var(--site-transition);
+}
+
+.callout:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.45);
 }
 
 .callout-title {
   font-weight: 700;
   color: var(--ifm-color-primary);
   margin-bottom: 0.5rem;
+}
+
+/* ─── Responsive polish ────────────────────────────────────────── */
+@media (max-width: 996px) {
+  .markdown h1 {
+    font-size: 1.85rem;
+  }
+
+  .markdown h2 {
+    font-size: 1.45rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .markdown pre {
+    border-radius: 8px;
+  }
+
+  .pagination-nav {
+    gap: 0.5rem;
+  }
+}
+
+/* ─── Reduced motion ───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -9,24 +9,39 @@ interface ChatModalProps {
   inputRef: React.RefObject<HTMLTextAreaElement>;
 }
 
+/**
+ * Chat modal shell: header, collapsible history sidebar, transcript, and input.
+ *
+ * Closes on Escape or an overlay click, and moves focus to the textarea on
+ * open so keyboard users can start typing immediately.
+ */
 export function ChatModal({ inputRef }: ChatModalProps): React.JSX.Element {
   const { close, currentSessionId, sessions } = useChatBot();
   const [showHistory, setShowHistory] = React.useState(false);
 
   const currentSession = sessions.find((s) => s.id === currentSessionId) ?? null;
 
-  // Close on Escape
+  // Close on Escape and focus the input once the dialog is mounted.
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.key === 'Escape') close();
     }
     document.addEventListener('keydown', onKey);
+    inputRef.current?.focus();
     return () => document.removeEventListener('keydown', onKey);
-  }, [close]);
+  }, [close, inputRef]);
 
   return (
-    <div className={styles.modalOverlay} onClick={(e) => e.target === e.currentTarget && close()}>
-      <div className={`${styles.modal} ${styles.glass}`}>
+    <div
+      className={styles.modalOverlay}
+      onClick={(e) => e.target === e.currentTarget && close()}
+    >
+      <div
+        className={`${styles.modal} ${styles.glass}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Physical AI Assistant"
+      >
         {/* Header */}
         <div className={styles.modalHeader}>
           <button

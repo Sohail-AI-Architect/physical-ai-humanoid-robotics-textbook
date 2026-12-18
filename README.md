@@ -6,102 +6,184 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](./LICENSE)
 
-An AI-native textbook and learning platform for **Physical AI & Humanoid Robotics**, built with **Docusaurus v3**. The project combines a structured robotics curriculum (ROS 2, Gazebo/Unity, NVIDIA Isaac, VLA/capstone) with an integrated AI assistant UI and optional backend services for RAG chat and authentication.
+An AI-native textbook for **Physical AI & Humanoid Robotics**, built with **Docusaurus v3** and **React**. It pairs a structured 13-week robotics curriculum (ROS 2, Gazebo/Unity, NVIDIA Isaac, Vision-Language-Action models) with an in-page AI assistant that answers questions about the book, explains highlighted passages, and links every answer back to its source sections.
 
 **Live demo:** https://physical-ai-humanoid-robotics-textb-two-zeta.vercel.app
 
 ## Screenshots
 
-| Home | Intro Chapter | ROS 2 Module |
-|---|---|---|
-| ![Homepage](docs/screenshots/home.png) | ![Intro chapter](docs/screenshots/intro.png) | ![ROS 2 module](docs/screenshots/module-ros2.png) |
+| Home (dark) | Home (light) |
+|---|---|
+| ![Homepage in dark mode](docs/screenshots/home.png) | ![Homepage in light mode](docs/screenshots/home-light.png) |
 
-| Hardware Requirements | Capstone | AI Assistant UI |
-|---|---|---|
-| ![Hardware requirements](docs/screenshots/hardware.png) | ![Capstone](docs/screenshots/capstone.png) | ![Chatbot UI](docs/screenshots/chatbot.png) |
+| ROS 2 module (dark) | ROS 2 module (light) |
+|---|---|
+| ![ROS 2 module in dark mode](docs/screenshots/module-ros2.png) | ![ROS 2 module in light mode](docs/screenshots/module-ros2-light.png) |
 
-## What’s Inside
+| AI assistant (dark) | AI assistant (light) |
+|---|---|
+| ![AI assistant with citations in dark mode](docs/screenshots/chatbot.png) | ![AI assistant in light mode](docs/screenshots/chatbot-light.png) |
 
-### Book / module structure (10 markdown pages)
+| Hardware requirements | Assessments & capstone |
+|---|---|
+| ![Hardware requirements](docs/screenshots/hardware.png) | ![Assessments and capstone](docs/screenshots/capstone.png) |
 
-- **Introduction to Physical AI**
-  - `docs/intro-physical-ai/index.md` — What Is Physical AI?
-  - `docs/intro-physical-ai/week-1-2-foundations.md` — Week 1–2: Foundations of Physical AI & Embodied Intelligence
-- **Module 1: ROS 2**
-  - `docs/module-1-ros2/index.md` — Module overview
-  - `docs/module-1-ros2/week-3-5-ros2-fundamentals.md` — Week 3–5: ROS 2 Fundamentals
-- **Module 2: Gazebo & Unity**
-  - `docs/module-2-gazebo-unity/index.md` — Simulation module overview
-- **Module 3: NVIDIA Isaac**
-  - `docs/module-3-nvidia-isaac/index.md` — NVIDIA Isaac module overview
-- **Module 4: VLA & Capstone**
-  - `docs/module-4-vla-capstone/index.md` — Vision-Language-Action & capstone module overview
-- **Course resources**
-  - `docs/hardware-requirements.md` — Hardware requirements
-  - `docs/assessments-capstone.md` — Assessments & capstone
-  - `docs/index.md` — Docs index
+## What It Solves
+
+A robotics syllabus spreads sensor theory, middleware, simulation and robot learning across unrelated tools, and learners rarely get an answer tied to the exact chapter they are reading. This project packages the whole path into one readable book and layers an assistant on top of it:
+
+- **One curriculum, one navigation tree** — weekly chapters from Physical AI foundations through the VLA capstone.
+- **Reading that answers back** — a floating AI orb opens a chat modal; highlighting any passage reveals an **Ask about this** action for a contextual explanation.
+- **Answers you can verify** — responses cite the chapter and section they came from, with deep links back into the book.
+- **Calm, accessible UI** — dark and light themes follow the OS preference, persist the reader's choice, and respect `prefers-reduced-motion`.
 
 ## Key Features
 
-- **Docusaurus v3 textbook UI:** dark-mode learning interface, sidebar navigation, module pages, and course resources.
-- **Integrated AI assistant UI:** chatbot/orb components in the frontend (`src/theme/ChatBot/*`).
-- **Auth/profile UI components:** sign-in/sign-up modal, auth provider, navbar auth item, and profile page (`src/theme/Auth*`, `src/pages/profile.tsx`).
-- **Chapter action components:** personalize/translate UI components under `src/theme/ChapterActions/*`.
-- **Configurable backend endpoints:** frontend reads `API_BASE_URL` / `AUTH_BASE_URL` from Docusaurus custom fields/env.
+- **Structured textbook** — 10 Markdown pages across Introduction, ROS 2, Gazebo & Unity, NVIDIA Isaac, VLA & Capstone, plus hardware and assessment references.
+- **AI assistant overlay** — lazy-loaded ChatBot with floating orb, session history, markdown rendering, syntax-highlighted code, and source citations.
+- **Selected-text scope** — ask about a specific paragraph without leaving the page.
+- **Auth and personalization UI** — optional sign-in/sign-up, profile page, and chapter personalize/translate actions wired to backend APIs.
+- **Theme-aware design** — Infima colour tokens, polished typography and hover states, responsive cards, and a light-theme contrast pass for the chat modal.
+- **SEO and sharing metadata** — canonical URL, Open Graph/Twitter tags, generated sitemap, and a 1200×630 social card at `/og.png`.
+- **Optional services** — FastAPI RAG backend (Qdrant + Cohere + OpenRouter) and Express/Better Auth server, each with `.env.example`.
+- **CI quality gate** — GitHub Actions runs TypeScript checking and a production Docusaurus build on every push and pull request.
 
-## Architecture / Components
+## Curriculum
 
-- **Frontend (this repo root):** Docusaurus + React + TypeScript textbook site.
-- **Optional backend (`backend/`):** FastAPI RAG chatbot service (Cohere embeddings, Qdrant, OpenRouter/Gemini model) with its own `.env.example`.
-- **Optional auth server (`auth-server/`):** Node/Express + Better Auth service with placeholder `.env.example`.
+| Weeks | Module | Topics |
+|---|---|---|
+| 1–2 | Introduction to Physical AI | Embodied intelligence, sensor systems, foundations |
+| 3–5 | Module 1: ROS 2 | Nodes, topics, services, URDF, robot nervous system |
+| 6–7 | Module 2: Gazebo & Unity | Digital twins, physics simulation, sensor pipelines |
+| 8–10 | Module 3: NVIDIA Isaac | GPU simulation, VSLAM, reinforcement learning, Jetson |
+| 11–13 | Module 4: VLA & Capstone | Voice-to-action, autonomous humanoid capstone |
 
-> The live Vercel demo serves the textbook frontend. Chat/auth features depend on backend service configuration and availability.
+Course resources: `docs/hardware-requirements.md` and `docs/assessments-capstone.md`.
 
-## Local Setup (Frontend)
+## Architecture
+
+```mermaid
+flowchart LR
+    Reader[Reader in browser] --> Site[Docusaurus v3 textbook]
+    Site --> Theme[React theme overlays]
+    Theme --> Chat[ChatBot orb + modal]
+    Theme --> Auth[AuthProvider + AuthModal]
+    Theme --> Actions[Chapter personalize / translate]
+    Chat -->|POST /api/chat| API[API_BASE_URL]
+    Auth -->|session + profile| AuthAPI[AUTH_BASE_URL]
+    Actions --> API
+    subgraph Optional backend
+      API[FastAPI RAG service<br/>backend/]
+      API --> Qdrant[(Qdrant vectors)]
+      API --> LLM[OpenRouter LLM]
+      API --> DB[(Neon Postgres)]
+      AuthAPI[Express + Better Auth<br/>auth-server/] --> DB
+    end
+    Site --> Static[static/ assets + og.png]
+```
+
+For the public demo, only the static Docusaurus site is deployed to Vercel. Chat, auth, and chapter actions light up when `API_BASE_URL` and `AUTH_BASE_URL` point at running services; without them the book remains fully readable.
+
+## Tech Stack
+
+| Layer | Choice |
+|---|---|
+| Docs framework | Docusaurus 3.9 (classic preset), MDX |
+| UI | React 19, TypeScript strict, Infima CSS variables, CSS Modules |
+| Content rendering | `react-markdown`, Prism syntax highlighting |
+| CI | GitHub Actions, Node 20 |
+| Hosting | Vercel (static build) |
+| Optional API | FastAPI, Qdrant, Cohere embeddings, OpenRouter/Gemini, Neon Postgres |
+| Optional auth | Express, Better Auth, PostgreSQL |
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 20+ and npm
+- Git
+
+### Run locally
 
 ```bash
-npm install
+git clone https://github.com/Sohail-AI-Architect/physical-ai-humanoid-robotics-textbook.git
+cd physical-ai-humanoid-robotics-textbook
+npm ci
 npm start
 ```
 
-The site runs locally with Docusaurus (default: http://localhost:3000).
+The site opens at http://localhost:3000 (under `/physical-ai-humanoid-robotics-textbook/` when `BASE_URL` is unset).
 
-## Environment Configuration
+### Environment variables
 
-Copy `.env.example` to `.env` if you want to override defaults:
+Copy `.env.example` to `.env` only if you want to override the defaults:
 
-```bash
-# .env.example
-SITE_URL=https://physical-ai-humanoid-robotics-textb-two-zeta.vercel.app
-BASE_URL=/
+| Variable | Purpose | Default |
+|---|---|---|
+| `SITE_URL` | Canonical site origin used for metadata and sitemap | Vercel URL in production |
+| `BASE_URL` | Path prefix for the built site | `/` on Vercel |
+| `API_BASE_URL` | RAG backend used by chat and chapter actions | Hugging Face Space fallback in `src/config/api.ts` |
+| `AUTH_BASE_URL` | Better Auth server used by auth/profile UI | Hugging Face Space fallback |
 
-# Optional backend services
-API_BASE_URL=http://localhost:8000
-AUTH_BASE_URL=http://localhost:3001
-```
+No secrets live in the frontend repo. Backend keys belong in `backend/.env` and `auth-server/.env`, both based on their `.env.example` files.
 
-Service-specific placeholders:
-- `backend/.env.example` — RAG backend keys/config (Cohere, Qdrant, OpenRouter, DB)
-- `auth-server/.env.example` — auth server DB/auth placeholders
-
-## Verified Checks
+### Build and preview
 
 ```bash
 npm run typecheck
 npm run build
+npm run serve
 ```
 
-CI runs the same checks on Node 20 (`.github/workflows/ci.yml`).
+On Vercel, `SITE_URL` is set to the production origin and `BASE_URL` to `/` automatically; `vercel.json` holds the build settings and disables deployments for `gh-pages`.
+
+### Optional backend services
+
+```bash
+# RAG chatbot API (Python 3.11+)
+cd backend
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
+
+# Auth server (Node)
+cd auth-server
+npm install
+npm run dev
+```
+
+See `backend/README.md` for ingestion, endpoints and the full environment table.
+
+## Verification
+
+| Check | Command | Status |
+|---|---|---|
+| TypeScript | `npm run typecheck` | passing locally |
+| Production build | `npm run build` | passing locally |
+| CI | `.github/workflows/ci.yml` | runs both on Node 20 |
+
+## Security Notes
+
+- Keep API keys, database URLs and auth secrets in untracked `.env` / `.env.local` files; commit only `.env.example` placeholders.
+- The frontend never embeds provider keys; chat and auth requests go through `API_BASE_URL` and `AUTH_BASE_URL`.
+- Auth sessions are issued by Better Auth over PostgreSQL; do not point the demo UI at production databases.
+- All rendered book content is local Markdown. Treat model answers as untrusted text and keep citation links inside the site.
 
 ## Repository Structure
 
 ```text
-docs/                 # Textbook markdown content (modules/chapters/resources)
-src/                  # Docusaurus theme/components/pages (chatbot, auth, profile, UI)
-backend/              # Optional FastAPI RAG chatbot backend
-auth-server/          # Optional Node/Better Auth server
-static/               # Static assets
-docusaurus.config.ts  # Site config
+docs/                  # Textbook Markdown content and screenshots
+src/
+  components/          # Homepage feature card component
+  config/api.ts        # Resolves API base URL from site config
+  css/custom.css       # Theme tokens, typography, cards, motion rules
+  pages/               # Landing page and profile page
+  theme/               # ChatBot, AuthForms, AuthProvider, ChapterActions
+static/                # Logo, favicon, social card (og.png)
+backend/               # Optional FastAPI RAG service
+auth-server/           # Optional Express + Better Auth service
+docusaurus.config.ts   # Site, navbar, footer, SEO metadata
+sidebars.ts            # Book navigation
+vercel.json            # Vercel build + gh-pages deployment guard
 ```
 
 ## License

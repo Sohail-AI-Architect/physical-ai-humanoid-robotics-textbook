@@ -12,6 +12,12 @@ interface ChatInputProps {
   inputRef: React.RefObject<HTMLTextAreaElement>;
 }
 
+/**
+ * Chat composer: scope toggle, textarea, send button, and inline error banner.
+ *
+ * Sends the question to `${API_BASE_URL}/api/chat` and persists the returned
+ * turn into the active session (or starts a new session id from the server).
+ */
 export function ChatInput({ inputRef }: ChatInputProps): React.JSX.Element {
   const {
     scope,
@@ -48,10 +54,22 @@ export function ChatInput({ inputRef }: ChatInputProps): React.JSX.Element {
       });
 
       if (!res.ok) throw new Error(`Server error ${res.status}`);
-      const data = await res.json();
+      const data = (await res.json()) as Partial<{
+        session_id: string;
+        turn_id: string;
+        answer: string;
+        citations: Citation[];
+      }>;
 
+      // A 200 response with a truncated body would otherwise crash the render
+      // loop; reject it here with an actionable message instead.
+      if (!data || typeof data.session_id !== 'string' || typeof data.answer !== 'string') {
+        throw new Error('The assistant returned an unexpected response. Please retry.');
+      }
+
+      const sessionId = data.session_id;
       const turn: ChatTurn = {
-        id: data.turn_id,
+        id: data.turn_id ?? `turn-${Date.now()}`,
         query: trimmed,
         answer: data.answer,
         citations: data.citations ?? [],
@@ -60,7 +78,6 @@ export function ChatInput({ inputRef }: ChatInputProps): React.JSX.Element {
       };
 
       setSessions((prev) => {
-        const sessionId = data.session_id;
         const existing = prev.find((s) => s.id === sessionId);
         if (existing) {
           const updated = {
@@ -88,7 +105,7 @@ export function ChatInput({ inputRef }: ChatInputProps): React.JSX.Element {
 
       setQuery('');
     } catch (err) {
-      setError((err as Error).message ?? 'Unknown error. Please retry.');
+      setError(err instanceof Error && err.message ? err.message : 'Unknown error. Please retry.');
     } finally {
       setIsLoading(false);
     }

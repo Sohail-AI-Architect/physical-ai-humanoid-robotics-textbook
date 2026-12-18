@@ -598,3 +598,133 @@
     height: 50px;
   }
 }
+
+/* ─── Light theme contrast overrides ─────────────────────────────────────── */
+:global(html[data-theme='light']) .glass {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(79, 70, 229, 0.16);
+  box-shadow: 0 12px 48px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.04);
+}
+:global(html[data-theme='light']) .modalHeader,
+:global(html[data-theme='light']) .inputArea {
+  border-color: rgba(15, 23, 42, 0.08);
+}
+:global(html[data-theme='light']) .hamburger,
+:global(html[data-theme='light']) .closeBtn {
+  color: rgba(51, 65, 85, 0.75);
+}
+:global(html[data-theme='light']) .hamburger:hover,
+:global(html[data-theme='light']) .closeBtn:hover {
+  background: rgba(79, 70, 229, 0.1);
+}
+:global(html[data-theme='light']) .modalTitle {
+  color: #0f172a;
+}
+:global(html[data-theme='light']) .historySidebar {
+  border-right-color: rgba(15, 23, 42, 0.08);
+}
+:global(html[data-theme='light']) .historyTitle {
+  color: rgba(51, 65, 85, 0.75);
+}
+:global(html[data-theme='light']) .sessionCard {
+  color: rgba(30, 41, 59, 0.9);
+}
+:global(html[data-theme='light']) .sessionDate,
+:global(html[data-theme='light']) .emptyHistory {
+  color: rgba(71, 85, 105, 0.7);
+}
+:global(html[data-theme='light']) .emptyChatText {
+  color: rgba(30, 41, 59, 0.85);
+}
+:global(html[data-theme='light']) .emptyChatHint {
+  color: rgba(71, 85, 105, 0.75);
+}
+:global(html[data-theme='light']) .aiBubble {
+  background: rgba(15, 23, 42, 0.04);
+  border-color: rgba(79, 70, 229, 0.14);
+}
+:global(html[data-theme='light']) .bubbleLabel {
+  color: rgba(71, 85, 105, 0.8);
+}
+:global(html[data-theme='light']) .markdownBody {
+  color: rgba(15, 23, 42, 0.9);
+}
+:global(html[data-theme='light']) .markdownBody h1,
+:global(html[data-theme='light']) .markdownBody h2,
+:global(html[data-theme='light']) .markdownBody h3,
+:global(html[data-theme='light']) .markdownBody strong {
+  color: #0f172a;
+}
+:global(html[data-theme='light']) .markdownBody blockquote {
+  color: rgba(51, 65, 85, 0.85);
+}
+:global(html[data-theme='light']) .inlineCode {
+  background: rgba(79, 70, 229, 0.08);
+  border-color: rgba(79, 70, 229, 0.2);
+  color: #3730a3;
+}
+:global(html[data-theme='light']) .citations {
+  border-top-color: rgba(15, 23, 42, 0.08);
+}
+:global(html[data-theme='light']) .citationsLabel {
+  color: rgba(71, 85, 105, 0.8);
+}
+:global(html[data-theme='light']) .citationPill {
+  color: #4f46e5;
+}
+:global(html[data-theme='light']) .citationPill:hover {
+  color: #3730a3;
+}
+:global(html[data-theme='light']) .scopeGlobal {
+  color: rgba(51, 65, 85, 0.85);
+  border-color: rgba(79, 70, 229, 0.25);
+}
+:global(html[data-theme='light']) .scopeSelected {
+  color: #15803d;
+  border-color: rgba(21, 128, 61, 0.4);
+  background: rgba(21, 128, 61, 0.08);
+}
+:global(html[data-theme='light']) .errorMsg {
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.3);
+}
+:global(html[data-theme='light']) .textarea {
+  background: rgba(15, 23, 42, 0.03);
+  border-color: rgba(79, 70, 229, 0.2);
+  color: #0f172a;
+}
+:global(html[data-theme='light']) .textarea::placeholder {
+  color: rgba(71, 85, 105, 0.55);
+}
+:global(html[data-theme='light']) .historyVisible {
+  background: rgba(255, 255, 255, 0.98);
+}
+:global(html[data-theme='light']) .userBubble {
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.14), rgba(124, 58, 237, 0.14));
+  border-color: rgba(79, 70, 229, 0.28);
+}
+:global(html[data-theme='light']) .userText {
+  color: #1e1b4b;
+}
+:global(html[data-theme='light']) .scopeBadge {
+  color: #166534;
+}
+
+:global(html[data-theme='dark']) .orb {
+  animation: orbPulse 3s ease-in-out infinite, orbGlow 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb,
+  .modal,
+  .spinner {
+    animation: none !important;
+  }
+  .orb,
+  .sendBtn,
+  .sessionCard,
+  .scopeToggle {
+    transition: none !important;
+  }
+}

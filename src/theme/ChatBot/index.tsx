@@ -13,6 +13,13 @@ import { useSessionStorage } from './useSessionStorage';
 
 // ─── Context ────────────────────────────────────────────────────────────────
 
+/**
+ * ChatBot context + provider.
+ *
+ * Shares open/closed state, persisted sessions, and the current scope
+ * ('global' book vs 'selected_text') across the orb, modal, and the
+ * page-level "Ask about this" selection pill.
+ */
 interface ChatBotContextValue {
   isOpen: boolean;
   sessions: ChatSession[];
@@ -29,6 +36,7 @@ interface ChatBotContextValue {
 
 const ChatBotContext = createContext<ChatBotContextValue | null>(null);
 
+/** Access the chatbot context; throws if used outside <ChatBot>. */
 export function useChatBot(): ChatBotContextValue {
   const ctx = useContext(ChatBotContext);
   if (!ctx) throw new Error('useChatBot must be used within ChatBot');
@@ -37,6 +45,10 @@ export function useChatBot(): ChatBotContextValue {
 
 // ─── Main Component ──────────────────────────────────────────────────────────
 
+/**
+ * ChatBot root. Renders the floating orb, the modal when open, and a
+ * contextual "Ask about this" pill whenever the reader highlights text.
+ */
 export default function ChatBot(): React.JSX.Element {
   const { loadSessions } = useSessionStorage();
   const [isOpen, setIsOpen] = useState(false);
