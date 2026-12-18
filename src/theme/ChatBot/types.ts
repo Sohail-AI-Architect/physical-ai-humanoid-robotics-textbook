@@ -13,6 +13,8 @@ export interface ChatTurn {
   citations: Citation[];
   scope: 'global' | 'selected_text';
   timestamp: string;
+  /** Where the answer came from: the live RAG backend or the built-in local index. */
+  grounding?: 'live' | 'local';
 }
 
 export interface ChatSession {

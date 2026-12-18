@@ -45,19 +45,20 @@ export function ChatHistory({ onClose }: ChatHistoryProps): React.JSX.Element {
   return (
     <div className={styles.historyPanel}>
       <div className={styles.historyHeader}>
-        <span className={styles.historyTitle}>Chat History</span>
-        <button className={styles.newChatBtn} onClick={handleNewChat}>
-          + New Chat
+        <span className={styles.historyTitle}>Chat history</span>
+        <button type="button" className={styles.newChatBtn} onClick={handleNewChat}>
+          + New
         </button>
       </div>
 
       <div className={styles.sessionList}>
         {sessions.length === 0 ? (
-          <p className={styles.emptyHistory}>No previous chats</p>
+          <p className={styles.emptyHistory}>No previous chats yet</p>
         ) : (
           sessions.map((s) => (
             <button
               key={s.id}
+              type="button"
               className={`${styles.sessionCard} ${s.id === currentSessionId ? styles.sessionActive : ''}`}
               onClick={() => handleSelectSession(s.id)}
             >
@@ -72,13 +73,21 @@ export function ChatHistory({ onClose }: ChatHistoryProps): React.JSX.Element {
         <div className={styles.clearRow}>
           {confirmClear ? (
             <div className={styles.confirmClear}>
-              <span>Delete all history?</span>
-              <button className={styles.confirmYes} onClick={handleClearHistory}>Yes</button>
-              <button className={styles.confirmNo} onClick={() => setConfirmClear(false)}>No</button>
+              <span>Delete all?</span>
+              <button type="button" className={styles.confirmYes} onClick={handleClearHistory}>
+                Yes
+              </button>
+              <button
+                type="button"
+                className={styles.confirmNo}
+                onClick={() => setConfirmClear(false)}
+              >
+                No
+              </button>
             </div>
           ) : (
-            <button className={styles.clearBtn} onClick={() => setConfirmClear(true)}>
-              🗑 Clear history
+            <button type="button" className={styles.clearBtn} onClick={() => setConfirmClear(true)}>
+              Clear history
             </button>
           )}
         </div>

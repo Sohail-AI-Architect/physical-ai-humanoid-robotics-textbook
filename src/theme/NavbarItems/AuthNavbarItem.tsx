@@ -10,35 +10,16 @@ export default function AuthNavbarItem(): React.JSX.Element {
   const profileUrl = useBaseUrl('/profile');
 
   if (loading) {
-    return <span style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.85rem' }}>...</span>;
+    return <span className="navbarAuthLoading">...</span>;
   }
 
   if (user) {
     return (
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-        <a
-          href={profileUrl}
-          style={{
-            color: '#c4b5fd',
-            fontSize: '0.85rem',
-            fontWeight: 600,
-            textDecoration: 'none',
-          }}
-        >
+      <div className="navbarAuthGroup">
+        <a href={profileUrl} className="navbarUserLink">
           {user.name}
         </a>
-        <button
-          onClick={() => signOut()}
-          style={{
-            background: 'rgba(255,255,255,0.1)',
-            border: '1px solid rgba(255,255,255,0.15)',
-            borderRadius: '6px',
-            color: 'rgba(255,255,255,0.7)',
-            padding: '0.3rem 0.7rem',
-            fontSize: '0.8rem',
-            cursor: 'pointer',
-          }}
-        >
+        <button type="button" onClick={() => signOut()} className="navbarSignOut">
           Sign Out
         </button>
       </div>
@@ -47,33 +28,24 @@ export default function AuthNavbarItem(): React.JSX.Element {
 
   return (
     <>
-      <div style={{ display: 'flex', gap: '0.5rem' }}>
+      <div className="navbarAuthGroup">
         <button
-          onClick={() => { setModalMode('signin'); setShowModal(true); }}
-          style={{
-            background: 'none',
-            border: '1px solid rgba(255,255,255,0.2)',
-            borderRadius: '6px',
-            color: 'rgba(255,255,255,0.8)',
-            padding: '0.3rem 0.7rem',
-            fontSize: '0.8rem',
-            cursor: 'pointer',
+          type="button"
+          onClick={() => {
+            setModalMode('signin');
+            setShowModal(true);
           }}
+          className="navbarSignIn"
         >
           Sign In
         </button>
         <button
-          onClick={() => { setModalMode('signup'); setShowModal(true); }}
-          style={{
-            background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
-            border: 'none',
-            borderRadius: '6px',
-            color: '#fff',
-            padding: '0.3rem 0.7rem',
-            fontSize: '0.8rem',
-            cursor: 'pointer',
-            fontWeight: 600,
+          type="button"
+          onClick={() => {
+            setModalMode('signup');
+            setShowModal(true);
           }}
+          className="navbarSignUp"
         >
           Sign Up
         </button>
