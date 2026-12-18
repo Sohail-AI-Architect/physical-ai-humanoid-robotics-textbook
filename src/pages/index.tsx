@@ -73,32 +73,32 @@ export default function Home(): React.JSX.Element {
       title="Physical AI & Humanoid Robotics"
       description="A university-level textbook covering ROS 2, simulation, NVIDIA Isaac, and Vision-Language-Action models for humanoid robotics."
     >
-      <div className={styles.page}>
-        <section className={styles.hero}>
+      <div className={`${styles.page} lpPage`}>
+        <section className={`${styles.hero} lpHero`}>
           <div className={styles.heroBackground} aria-hidden="true">
             <div className={styles.grid} />
             <div className={styles.glowA} />
             <div className={styles.glowB} />
           </div>
 
-          <div className={styles.heroInner}>
-            <span className={styles.eyebrow}>
+          <div className={`${styles.heroInner} lpHeroInner`}>
+            <span className={`${styles.eyebrow} lpHeroEyebrow`}>
               <span className={styles.eyebrowDot} aria-hidden="true" />
               Open-Source AI Robotics Curriculum • ROS 2 • Isaac • VLA
             </span>
 
-            <h1 className={styles.title}>
+            <h1 className={`${styles.title} lpHeroTitle`}>
               Physical AI &amp;{' '}
               <span className={styles.titleAccent}>Humanoid Robotics</span>
             </h1>
 
-            <p className={styles.subtitle}>
+            <p className={`${styles.subtitle} lpHeroSubtitle`}>
               From digital brain to embodied intelligence. A complete university-level curriculum
               covering ROS 2, simulation, NVIDIA Isaac, and Vision-Language-Action models — with an
               AI study companion grounded in every chapter.
             </p>
 
-            <div className={styles.actions}>
+            <div className={`${styles.actions} lpHeroActions`}>
               <Link
                 className={styles.primaryAction}
                 to="/docs/intro-physical-ai/week-1-2-foundations"
@@ -119,9 +119,9 @@ export default function Home(): React.JSX.Element {
               </a>
             </div>
 
-            <div className={styles.statsStrip} aria-label="Curriculum highlights">
+            <div className={`${styles.statsStrip} lpHeroStats`} aria-label="Curriculum highlights">
               {stats.map((stat) => (
-                <span key={stat} className={styles.stat}>
+                <span key={stat} className={`${styles.stat} lpHeroStat`}>
                   {stat}
                 </span>
               ))}
@@ -129,26 +129,26 @@ export default function Home(): React.JSX.Element {
           </div>
         </section>
 
-        <section className={styles.modules} aria-labelledby="curriculum-heading">
-          <div className={styles.modulesHeader}>
-            <span className={styles.sectionLabel}>The Curriculum</span>
-            <h2 id="curriculum-heading" className={styles.sectionTitle}>
+        <section className={`${styles.modules} lpModules`} aria-labelledby="curriculum-heading">
+          <div className={`${styles.modulesHeader} lpModulesHeader`}>
+            <span className={`${styles.sectionLabel} lpSectionLabel`}>The Curriculum</span>
+            <h2 id="curriculum-heading" className={`${styles.sectionTitle} lpSectionTitle`}>
               Four modules. One embodied AI stack.
             </h2>
           </div>
 
-          <div className={styles.moduleGrid}>
+          <div className={`${styles.moduleGrid} lpModuleGrid`}>
             {features.map((feature) => (
-              <article key={feature.title} className={styles.moduleCard}>
-                <div className={styles.cardTop}>
-                  <span className={styles.iconTile} aria-hidden="true">
+              <article key={feature.title} className={`${styles.moduleCard} lpCard`}>
+                <div className={`${styles.cardTop} lpCardTop`}>
+                  <span className={`${styles.iconTile} lpIconTile`} aria-hidden="true">
                     {feature.icon}
                   </span>
-                  <span className={styles.moduleNumber}>{feature.number}</span>
+                  <span className={`${styles.moduleNumber} lpModuleNumber`}>{feature.number}</span>
                 </div>
-                <h3 className={styles.moduleTitle}>{feature.title}</h3>
-                <p className={styles.moduleDesc}>{feature.desc}</p>
-                <Link to={feature.href} className={styles.moduleLink}>
+                <h3 className={`${styles.moduleTitle} lpModuleTitle`}>{feature.title}</h3>
+                <p className={`${styles.moduleDesc} lpModuleDesc`}>{feature.desc}</p>
+                <Link to={feature.href} className={`${styles.moduleLink} lpModuleLink`}>
                   Explore Module
                   <span className={styles.arrow} aria-hidden="true">→</span>
                 </Link>
