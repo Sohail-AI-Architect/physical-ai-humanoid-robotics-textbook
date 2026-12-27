@@ -7,11 +7,21 @@ on:
       - 'backend/**'
       - 'docker-compose.prod.yml'
       - '.github/workflows/deploy-chatbot.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/deploy-chatbot.yml'
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      HAS_VPS_HOST: ${{ secrets.VPS_HOST != '' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -23,7 +33,7 @@ jobs:
         run: docker build -t chatbot-api:latest ./backend
 
       - name: Deploy to VPS via SSH
-        if: ${{ secrets.VPS_HOST != '' }}
+        if: github.event_name != 'pull_request' && env.HAS_VPS_HOST == 'true'
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.VPS_HOST }}
