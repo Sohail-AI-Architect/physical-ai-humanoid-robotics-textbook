@@ -1,4 +1,4 @@
-﻿# Physical AI & Humanoid Robotics Textbook
+# Physical AI & Humanoid Robotics Textbook
 
 [![CI](https://github.com/Sohail-AI-Architect/physical-ai-humanoid-robotics-textbook/actions/workflows/ci.yml/badge.svg)](https://github.com/Sohail-AI-Architect/physical-ai-humanoid-robotics-textbook/actions/workflows/ci.yml)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://physical-ai-humanoid-robotics-textb-two-zeta.vercel.app)
@@ -9,6 +9,12 @@
 An AI-native textbook for **Physical AI & Humanoid Robotics**, built with **Docusaurus v3** and **React**. It pairs a structured 13-week robotics curriculum (ROS 2, Gazebo/Unity, NVIDIA Isaac, Vision-Language-Action models) with an in-page AI assistant that answers questions about the book, explains highlighted passages, and links every answer back to its source sections.
 
 **Live demo:** https://physical-ai-humanoid-robotics-textb-two-zeta.vercel.app
+
+## Try the demo
+
+Start with the ROS 2 material, then compare the static textbook build with the optional retrieval backend. The two deploy independently.
+
+[Open the demo](https://physical-ai-humanoid-robotics-textb-two-zeta.vercel.app) · [Inspect CI runs](https://github.com/Sohail-AI-Architect/physical-ai-humanoid-robotics-textbook/actions)
 
 ## Screenshots
 
@@ -95,6 +101,20 @@ For the public demo, only the static Docusaurus site is deployed to Vercel. Chat
 | Hosting | Vercel (static build) |
 | Optional API | FastAPI, Qdrant, Cohere embeddings, OpenRouter/Gemini, Neon Postgres |
 | Optional auth | Express, Better Auth, PostgreSQL |
+
+<details>
+<summary>Blank configuration checklist</summary>
+
+Copy only the settings you need into local environment files. Keep credentials outside Git.
+
+| Template | Variable | Local value |
+| --- | --- | --- |
+| [.env.example](.env.example) | `SITE_URL` | |
+| [.env.example](.env.example) | `BASE_URL` | |
+| [.env.example](.env.example) | `API_BASE_URL` | |
+| [.env.example](.env.example) | `AUTH_BASE_URL` | |
+
+</details>
 
 ## Getting Started
 
